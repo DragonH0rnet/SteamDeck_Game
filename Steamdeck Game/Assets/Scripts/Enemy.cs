@@ -25,12 +25,16 @@ public class Enemy : MonoBehaviour
         //transform.LookAt(core.transform);
         transform.up = core.transform.position - transform.position;
         this.transform.position += transform.up * Time.deltaTime * speed;
-        rb.AddForce(transform.up * speed);
+        //rb.AddForce(transform.up * speed);
     }
 
     public void TakeDamage(float damage)
     {
         hp -= damage;
+        if (hp <= 0)
+        {
+            Destroy(gameObject);
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

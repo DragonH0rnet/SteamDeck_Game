@@ -12,10 +12,15 @@ public class playerMoveScript : MonoBehaviour
     [SerializeField] private objectType type;
 
     private InputAction moveAction;
+    private InputAction primeAction;
+    private InputAction fireAction;
 
     private Rigidbody2D rb;
 
     [SerializeField] private float moveSpeed = 5f;
+
+    [SerializeField] GameObject defenseProjPrefab;
+    [SerializeField] GameObject offenseProjPrefab; 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

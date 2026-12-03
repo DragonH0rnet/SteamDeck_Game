@@ -8,7 +8,7 @@ public class CoreQuadrant : MonoBehaviour
     [SerializeField] private int quadrantNum;
     [SerializeField] private GameObject sprite;
 
-    private float cooldown = 0f;
+    [SerializeField] private float cooldown = 0f;
     private float maxCool = 10f;
     private float damage = 5;
     
@@ -45,10 +45,11 @@ public class CoreQuadrant : MonoBehaviour
     void Update()
     {
         Color tempColor = spriteRenderer.color;
-        if (cooldown < 9.7)
+        if (cooldown < 9.9f)
         {
-            tempColor.a = (cooldown / maxCool) * 35;
+            tempColor.a = ((maxCool - 0.1f - cooldown) / (maxCool - 0.1f)) * (35f/255f);
             spriteRenderer.color = tempColor;
+            Debug.Log(tempColor.a);
         }
         
         if  (cooldown > 0f)
@@ -69,8 +70,10 @@ public class CoreQuadrant : MonoBehaviour
                 }
             }
 
-            tempColor.a = 150;
+            tempColor.a = 0.5f;
             spriteRenderer.color = tempColor;
+
+            cooldown = maxCool;
         }
     }
     
